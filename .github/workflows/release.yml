@@ -12,6 +12,7 @@ jobs:
   release:
     name: Build and publish signed APK
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Checkout
