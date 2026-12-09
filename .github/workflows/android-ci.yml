@@ -2,8 +2,7 @@ name: Android CI
 
 on:
   push:
-    # TEMP: also run on verification branch for instrumented-tests heap fix
-    branches: [ main, cursor/ci-instrumented-heap-ff50 ]
+    branches: [ main ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
@@ -293,13 +292,10 @@ jobs:
     timeout-minutes: 20
     needs: lint-and-unit-tests
     # Instrumented tests require an emulator — run on push to main (and manual
-    # workflow_dispatch) to save CI minutes. TEMP: also on verification branch.
+    # workflow_dispatch) to save CI minutes.
     if: >
       github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'push' && (
-        github.ref == 'refs/heads/main' ||
-        github.ref == 'refs/heads/cursor/ci-instrumented-heap-ff50'
-      ))
+      (github.event_name == 'push' && github.ref == 'refs/heads/main')
 
     steps:
       - name: Checkout
