@@ -9,7 +9,7 @@ plugins {
 
 android {
     namespace = "com.matrix.synapse.feature.auth"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 26

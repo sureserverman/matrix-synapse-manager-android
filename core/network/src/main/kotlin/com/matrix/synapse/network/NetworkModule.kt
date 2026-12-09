@@ -3,6 +3,7 @@ package com.matrix.synapse.network
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import com.matrix.synapse.network.auth.MasReauthenticator
 import com.matrix.synapse.network.auth.MasTokenRefresher
+import com.matrix.synapse.network.tls.preferPostQuantumTls
 import com.matrix.synapse.security.SecureTokenStore
 import dagger.Module
 import dagger.Provides
@@ -58,6 +59,7 @@ object NetworkModule {
     fun provideRefreshOkHttpClient(
         loggingInterceptor: HttpLoggingInterceptor,
     ): OkHttpClient = OkHttpClient.Builder()
+        .preferPostQuantumTls()
         .addInterceptor(loggingInterceptor)
         .build()
 
@@ -84,6 +86,7 @@ object NetworkModule {
         authInterceptor: AuthHeaderInterceptor,
         authenticator: MasReauthenticator,
     ): OkHttpClient = OkHttpClient.Builder()
+        .preferPostQuantumTls()
         .addInterceptor(authInterceptor)
         .addInterceptor(loggingInterceptor)
         .authenticator(authenticator)

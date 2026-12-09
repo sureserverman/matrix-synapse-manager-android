@@ -17,7 +17,7 @@ val keystoreProperties = Properties().apply {
 
 android {
     namespace = "com.matrix.synapse.manager"
-    compileSdk = 35
+    compileSdk = 37
     buildToolsVersion = "34.0.0"
 
     dependenciesInfo {

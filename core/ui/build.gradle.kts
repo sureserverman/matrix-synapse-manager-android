@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.matrix.synapse.core.ui"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 26
