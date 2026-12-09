@@ -15,6 +15,11 @@ import javax.net.ssl.SSLParameters
 import javax.net.ssl.SSLSocket
 import javax.net.ssl.SSLSocketFactory
 
+/**
+ * Named-group apply tests use the host JVM's [SSLParameters], whose
+ * [SSLParameters.setNamedGroups]/[SSLParameters.getNamedGroups] APIs need Java 20+.
+ * CI's lint-and-unit-tests job therefore runs on JDK 21.
+ */
 class PostQuantumTlsTest {
 
     @Test
