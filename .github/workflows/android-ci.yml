@@ -5,6 +5,7 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -290,8 +291,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     needs: lint-and-unit-tests
-    # Instrumented tests require an emulator — run on push to main only to save CI minutes
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Instrumented tests require an emulator — run on push to main (and manual
+    # workflow_dispatch) to save CI minutes.
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main')
 
     steps:
       - name: Checkout
@@ -336,6 +340,17 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
+      # Raise daemon heap for D8 androidTest dexing (compileSdk 37 OOMs at 2g).
+      # Job-local override only — committed gradle.properties stays at 2g for other jobs.
+      - name: Raise Gradle daemon heap for this job
+        run: |
+          sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8/' gradle.properties
+          grep '^org.gradle.jvmargs=' gradle.properties
+
+      # Pre-build APKs before the emulator so D8 and the AVD do not compete for RAM.
+      - name: Pre-build androidTest APKs
+        run: ./gradlew assembleDebugAndroidTest --max-workers=2
+
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -347,7 +362,7 @@ jobs:
         with:
           api-level: 29
           arch: x86_64
-          script: ./gradlew connectedDebugAndroidTest
+          script: ./gradlew connectedDebugAndroidTest --max-workers=2
 
       - name: Upload instrumented test results
         if: always()
