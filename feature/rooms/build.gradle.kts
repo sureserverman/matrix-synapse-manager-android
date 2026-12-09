@@ -9,7 +9,7 @@ plugins {
 
 android {
     namespace = "com.matrix.synapse.feature.rooms"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 26

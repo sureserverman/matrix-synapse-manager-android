@@ -10,7 +10,7 @@ plugins {
 
 android {
     namespace = "com.matrix.synapse.feature.users"
-    compileSdk = 35
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 26

@@ -38,7 +38,27 @@ jobs:
         with:
           # Default packages still include obsolete SDK "tools", which
           # sdkmanager can no longer resolve on current runners.
-          packages: platform-tools
+          # API 37 ships as platforms;android-37.0; AGP 8.6 still looks for
+          # platforms/android-37, so install + symlink below.
+          packages: platform-tools platforms;android-37.0 platforms;android-35 build-tools;35.0.0
+
+      - name: Alias android-37 platform for AGP 8.6
+        run: |
+          # API 37 is published only as platforms;android-37.0. AGP 8.6 resolves
+          # compileSdk = 37 to platforms;android-37, so materialize that path.
+          sdk="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ -d "$sdk/platforms/android-37.0" ] && [ ! -d "$sdk/platforms/android-37" ]; then
+            cp -a "$sdk/platforms/android-37.0" "$sdk/platforms/android-37"
+            sed -i 's/platforms;android-37\.0/platforms;android-37/g' "$sdk/platforms/android-37/package.xml"
+            sed -i 's/<api-level>37\.0<\/api-level>/<api-level>37<\/api-level>/' "$sdk/platforms/android-37/package.xml"
+            sed -i 's/AndroidVersion.ApiLevel=37.0/AndroidVersion.ApiLevel=37/' "$sdk/platforms/android-37/source.properties"
+          fi
+          # Some AGP 8.6 transforms still look for the obsolete tools annotations jar.
+          if [ ! -f "$sdk/tools/support/annotations.jar" ]; then
+            mkdir -p "$sdk/tools/support"
+            ann=$(find "$sdk/cmdline-tools" -path '*/annotations/annotations.jar' 2>/dev/null | head -n1)
+            if [ -n "$ann" ]; then cp "$ann" "$sdk/tools/support/annotations.jar"; fi
+          fi
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -87,7 +107,27 @@ jobs:
         with:
           # Default packages still include obsolete SDK "tools", which
           # sdkmanager can no longer resolve on current runners.
-          packages: platform-tools
+          # API 37 ships as platforms;android-37.0; AGP 8.6 still looks for
+          # platforms/android-37, so install + symlink below.
+          packages: platform-tools platforms;android-37.0 platforms;android-35 build-tools;35.0.0
+
+      - name: Alias android-37 platform for AGP 8.6
+        run: |
+          # API 37 is published only as platforms;android-37.0. AGP 8.6 resolves
+          # compileSdk = 37 to platforms;android-37, so materialize that path.
+          sdk="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ -d "$sdk/platforms/android-37.0" ] && [ ! -d "$sdk/platforms/android-37" ]; then
+            cp -a "$sdk/platforms/android-37.0" "$sdk/platforms/android-37"
+            sed -i 's/platforms;android-37\.0/platforms;android-37/g' "$sdk/platforms/android-37/package.xml"
+            sed -i 's/<api-level>37\.0<\/api-level>/<api-level>37<\/api-level>/' "$sdk/platforms/android-37/package.xml"
+            sed -i 's/AndroidVersion.ApiLevel=37.0/AndroidVersion.ApiLevel=37/' "$sdk/platforms/android-37/source.properties"
+          fi
+          # Some AGP 8.6 transforms still look for the obsolete tools annotations jar.
+          if [ ! -f "$sdk/tools/support/annotations.jar" ]; then
+            mkdir -p "$sdk/tools/support"
+            ann=$(find "$sdk/cmdline-tools" -path '*/annotations/annotations.jar' 2>/dev/null | head -n1)
+            if [ -n "$ann" ]; then cp "$ann" "$sdk/tools/support/annotations.jar"; fi
+          fi
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -125,7 +165,27 @@ jobs:
         with:
           # Default packages still include obsolete SDK "tools", which
           # sdkmanager can no longer resolve on current runners.
-          packages: platform-tools
+          # API 37 ships as platforms;android-37.0; AGP 8.6 still looks for
+          # platforms/android-37, so install + symlink below.
+          packages: platform-tools platforms;android-37.0 platforms;android-35 build-tools;35.0.0
+
+      - name: Alias android-37 platform for AGP 8.6
+        run: |
+          # API 37 is published only as platforms;android-37.0. AGP 8.6 resolves
+          # compileSdk = 37 to platforms;android-37, so materialize that path.
+          sdk="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ -d "$sdk/platforms/android-37.0" ] && [ ! -d "$sdk/platforms/android-37" ]; then
+            cp -a "$sdk/platforms/android-37.0" "$sdk/platforms/android-37"
+            sed -i 's/platforms;android-37\.0/platforms;android-37/g' "$sdk/platforms/android-37/package.xml"
+            sed -i 's/<api-level>37\.0<\/api-level>/<api-level>37<\/api-level>/' "$sdk/platforms/android-37/package.xml"
+            sed -i 's/AndroidVersion.ApiLevel=37.0/AndroidVersion.ApiLevel=37/' "$sdk/platforms/android-37/source.properties"
+          fi
+          # Some AGP 8.6 transforms still look for the obsolete tools annotations jar.
+          if [ ! -f "$sdk/tools/support/annotations.jar" ]; then
+            mkdir -p "$sdk/tools/support"
+            ann=$(find "$sdk/cmdline-tools" -path '*/annotations/annotations.jar' 2>/dev/null | head -n1)
+            if [ -n "$ann" ]; then cp "$ann" "$sdk/tools/support/annotations.jar"; fi
+          fi
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -182,7 +242,27 @@ jobs:
         with:
           # Default packages still include obsolete SDK "tools", which
           # sdkmanager can no longer resolve on current runners.
-          packages: platform-tools
+          # API 37 ships as platforms;android-37.0; AGP 8.6 still looks for
+          # platforms/android-37, so install + symlink below.
+          packages: platform-tools platforms;android-37.0 platforms;android-35 build-tools;35.0.0
+
+      - name: Alias android-37 platform for AGP 8.6
+        run: |
+          # API 37 is published only as platforms;android-37.0. AGP 8.6 resolves
+          # compileSdk = 37 to platforms;android-37, so materialize that path.
+          sdk="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ -d "$sdk/platforms/android-37.0" ] && [ ! -d "$sdk/platforms/android-37" ]; then
+            cp -a "$sdk/platforms/android-37.0" "$sdk/platforms/android-37"
+            sed -i 's/platforms;android-37\.0/platforms;android-37/g' "$sdk/platforms/android-37/package.xml"
+            sed -i 's/<api-level>37\.0<\/api-level>/<api-level>37<\/api-level>/' "$sdk/platforms/android-37/package.xml"
+            sed -i 's/AndroidVersion.ApiLevel=37.0/AndroidVersion.ApiLevel=37/' "$sdk/platforms/android-37/source.properties"
+          fi
+          # Some AGP 8.6 transforms still look for the obsolete tools annotations jar.
+          if [ ! -f "$sdk/tools/support/annotations.jar" ]; then
+            mkdir -p "$sdk/tools/support"
+            ann=$(find "$sdk/cmdline-tools" -path '*/annotations/annotations.jar' 2>/dev/null | head -n1)
+            if [ -n "$ann" ]; then cp "$ann" "$sdk/tools/support/annotations.jar"; fi
+          fi
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -229,7 +309,27 @@ jobs:
         with:
           # Default packages still include obsolete SDK "tools", which
           # sdkmanager can no longer resolve on current runners.
-          packages: platform-tools
+          # API 37 ships as platforms;android-37.0; AGP 8.6 still looks for
+          # platforms/android-37, so install + symlink below.
+          packages: platform-tools platforms;android-37.0 platforms;android-35 build-tools;35.0.0
+
+      - name: Alias android-37 platform for AGP 8.6
+        run: |
+          # API 37 is published only as platforms;android-37.0. AGP 8.6 resolves
+          # compileSdk = 37 to platforms;android-37, so materialize that path.
+          sdk="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          if [ -d "$sdk/platforms/android-37.0" ] && [ ! -d "$sdk/platforms/android-37" ]; then
+            cp -a "$sdk/platforms/android-37.0" "$sdk/platforms/android-37"
+            sed -i 's/platforms;android-37\.0/platforms;android-37/g' "$sdk/platforms/android-37/package.xml"
+            sed -i 's/<api-level>37\.0<\/api-level>/<api-level>37<\/api-level>/' "$sdk/platforms/android-37/package.xml"
+            sed -i 's/AndroidVersion.ApiLevel=37.0/AndroidVersion.ApiLevel=37/' "$sdk/platforms/android-37/source.properties"
+          fi
+          # Some AGP 8.6 transforms still look for the obsolete tools annotations jar.
+          if [ ! -f "$sdk/tools/support/annotations.jar" ]; then
+            mkdir -p "$sdk/tools/support"
+            ann=$(find "$sdk/cmdline-tools" -path '*/annotations/annotations.jar' 2>/dev/null | head -n1)
+            if [ -n "$ann" ]; then cp "$ann" "$sdk/tools/support/annotations.jar"; fi
+          fi
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
