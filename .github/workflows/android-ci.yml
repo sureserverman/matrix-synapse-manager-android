@@ -344,13 +344,16 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      # Raise daemon heap for D8 androidTest dexing (compileSdk 37 OOMs at 2g)
-      # and pre-build APKs before the emulator so D8 and the AVD do not compete for RAM.
+      # Raise daemon heap for D8 androidTest dexing (compileSdk 37 OOMs at 2g).
+      # Job-local override only — committed gradle.properties stays at 2g for other jobs.
+      - name: Raise Gradle daemon heap for this job
+        run: |
+          sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8/' gradle.properties
+          grep '^org.gradle.jvmargs=' gradle.properties
+
+      # Pre-build APKs before the emulator so D8 and the AVD do not compete for RAM.
       - name: Pre-build androidTest APKs
-        run: >
-          ./gradlew assembleDebugAndroidTest
-          -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
-          --max-workers=2
+        run: ./gradlew assembleDebugAndroidTest --max-workers=2
 
       - name: Enable KVM
         run: |
@@ -363,10 +366,7 @@ jobs:
         with:
           api-level: 29
           arch: x86_64
-          script: >
-            ./gradlew connectedDebugAndroidTest
-            -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
-            --max-workers=2
+          script: ./gradlew connectedDebugAndroidTest --max-workers=2
 
       - name: Upload instrumented test results
         if: always()
